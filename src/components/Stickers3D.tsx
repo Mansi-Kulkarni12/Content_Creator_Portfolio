@@ -1,5 +1,18 @@
 import { useState } from 'react';
 import { soundFx } from '../utils/soundFx';
+import certifiedBaddieImg from '../assets/stickers_v2/certified_baddie.png';
+import starPuffyPinkImg from '../assets/stickers_v2/star_puffy_pink.png';
+import flowerLotusImg from '../assets/stickers_v2/flower_lotus.png';
+import chromeStarImg from '../assets/stickers_v2/sheet_4.png';
+import skincareSerumPinkImg from '../assets/stickers_v2/skincare_serum_pink.png';
+import catBowImg from '../assets/stickers_v2/cat_bow.png';
+import yapperBowImg from '../assets/stickers_v2/yapper_bow.png';
+import discoBallImg from '../assets/stickers_v2/disco_ball.png';
+import skincareDropperGoldImg from '../assets/stickers_v2/skincare_dropper_gold.png';
+import skincarePurpleSetImg from '../assets/stickers_v2/skincare_purple_set.png';
+import flowerPoppyImg from '../assets/stickers_v2/flower_poppy.png';
+import skincareCreamJarImg from '../assets/stickers_v2/skincare_cream_jar.png';
+import heartDripImg from '../assets/stickers_v2/heart_drip.png';
 
 interface StickerToast {
   label: string;
@@ -24,7 +37,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   // ══ LEFT ARC (Top corner -> Outer left -> Inner pockets -> Bottom left) ══
   {
     id: 'certified-baddie',
-    src: '/src/assets/stickers_v2/certified_baddie.png',
+    src: certifiedBaddieImg,
     alt: 'Certified baddie sticker',
     label: 'Certified Baddie',
     note: 'Bold beauty glam & confident on-camera energy',
@@ -36,7 +49,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'star-puffy-pink',
-    src: '/src/assets/stickers_v2/star_puffy_pink.png',
+    src: starPuffyPinkImg,
     alt: '3D puffy pink star sticker',
     label: 'Star Hooks',
     note: 'Opening 3 seconds built to hold attention',
@@ -48,7 +61,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'flower-lotus',
-    src: '/src/assets/stickers_v2/flower_lotus.png',
+    src: flowerLotusImg,
     alt: 'Pink lotus botanical flower cutout',
     label: 'Botanical Skincare',
     note: 'Clean beauty & botanical glow storytelling',
@@ -60,7 +73,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'chrome-star',
-    src: '/src/assets/stickers_v2/sheet_4.png',
+    src: chromeStarImg,
     alt: '3D chrome silver star sticker',
     label: 'High-Trust Reach',
     note: '2K+ close-knit community engagement',
@@ -72,7 +85,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'skincare-serum-pink',
-    src: '/src/assets/stickers_v2/skincare_serum_pink.png',
+    src: skincareSerumPinkImg,
     alt: 'Pink glass serum dropper bottle cutout',
     label: 'Glow Serum Reviews',
     note: 'Close-up hydration & dew checks in natural light',
@@ -84,7 +97,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'cat-bow',
-    src: '/src/assets/stickers_v2/cat_bow.png',
+    src: catBowImg,
     alt: 'Cute cat with pink bow drama meme cutout',
     label: 'Drama Queen Energy',
     note: 'Playful relatable & gaming comedy hits (2.4K+ likes)',
@@ -96,7 +109,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'yapper-bow',
-    src: '/src/assets/stickers_v2/yapper_bow.png',
+    src: yapperBowImg,
     alt: 'Yapper pink bow sticker',
     label: 'Certified Yapper',
     note: 'Natural storytelling that sounds like a bestie voice note',
@@ -110,7 +123,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   // ══ RIGHT ARC (Top disco ball -> Outer dropper -> Inner set -> Outer poppy -> Bottom corner/inner) ══
   {
     id: 'disco-ball',
-    src: '/src/assets/stickers_v2/disco_ball.png',
+    src: discoBallImg,
     alt: 'Silver mirror disco ball sticker',
     label: 'Main Character Edit',
     note: 'Crisp cuts, beat-synced pacing & sparkle',
@@ -122,7 +135,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'skincare-dropper-gold',
-    src: '/src/assets/stickers_v2/skincare_dropper_gold.png',
+    src: skincareDropperGoldImg,
     alt: 'Pink and gold serum dropper skincare cutout',
     label: 'Beauty Storytelling',
     note: 'Scroll-stopping application demos & honest verdicts',
@@ -134,7 +147,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'skincare-purple-set',
-    src: '/src/assets/stickers_v2/skincare_purple_set.png',
+    src: skincarePurpleSetImg,
     alt: 'Lavender skincare bottles and cream jar cutout',
     label: 'Skincare Product Reviews',
     note: 'Honest texture swatches, unboxings & AM/PM routines',
@@ -146,7 +159,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'flower-poppy',
-    src: '/src/assets/stickers_v2/flower_poppy.png',
+    src: flowerPoppyImg,
     alt: 'Vibrant bloom cutout',
     label: 'Fresh Aesthetics',
     note: 'Colorful natural sets that pop in feed',
@@ -158,7 +171,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'skincare-cream-jar',
-    src: '/src/assets/stickers_v2/skincare_cream_jar.png',
+    src: skincareCreamJarImg,
     alt: 'Glass moisturizer cream jar cutout',
     label: 'Moisturizer & Barrier Care',
     note: 'Real-skin finish reviews brands actually reuse',
@@ -170,7 +183,7 @@ const HERO_IMAGE_STICKERS: ImageStickerConfig[] = [
   },
   {
     id: 'heart-drip',
-    src: '/src/assets/stickers_v2/heart_drip.png',
+    src: heartDripImg,
     alt: '3D dripping metallic pink heart sticker',
     label: 'Pure Missdrama',
     note: 'Expressive delivery & scroll-stopping charisma',

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { ArrowUpRight, Check, Mail, Send } from 'lucide-react';
 import { RatePackage } from '../data/portfolioData';
 import { soundFx } from '../utils/soundFx';
+import heartChromePinkImg from '../assets/stickers_v2/heart_chrome_pink.png';
+import flowerLilyImg from '../assets/stickers_v2/flower_lily.png';
+import heartPinkGlossImg from '../assets/stickers_v2/heart_pink_gloss.png';
 
 interface RatesAndCollabSectionProps {
   rates: RatePackage[];
@@ -72,7 +75,7 @@ export function RatesAndCollabSection({
       <section id="rates" className="relative overflow-hidden border-t border-[#2b161b]/10 py-16 lg:py-22">
         <div className="relative mx-auto max-w-6xl px-6">
           <img
-            src="/src/assets/stickers_v2/heart_chrome_pink.png"
+            src={heartChromePinkImg}
             alt=""
             aria-hidden="true"
             className="animate-sticker-b sticker-shadow pointer-events-none absolute -top-8 right-6 hidden h-24 w-24 object-contain lg:block lg:h-30 lg:w-30"
@@ -281,13 +284,13 @@ export function RatesAndCollabSection({
                 {/* Glossy macOS Preview Frame (Original playful filename, NOT slay.png!) */}
                 <div className="relative w-full max-w-[380px]">
                   <img
-                    src="/src/assets/stickers_v2/flower_lily.png"
+                    src={flowerLilyImg}
                     alt=""
                     aria-hidden="true"
                     className="animate-sticker-a sticker-shadow pointer-events-none absolute -left-3 -top-10 z-20 h-24 w-24 object-contain sm:-left-14 sm:-top-14 sm:h-36 sm:w-36"
                   />
                   <img
-                    src="/src/assets/stickers_v2/heart_pink_gloss.png"
+                    src={heartPinkGlossImg}
                     alt=""
                     aria-hidden="true"
                     className="animate-sticker-b sticker-shadow pointer-events-none absolute -bottom-8 -right-3 z-20 h-24 w-24 object-contain sm:-bottom-12 sm:-right-10 sm:h-34 sm:w-34"

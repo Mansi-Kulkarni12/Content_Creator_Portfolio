@@ -1,5 +1,8 @@
 import { Sparkles } from 'lucide-react';
 import { soundFx } from '../utils/soundFx';
+import heartNestedImg from '../assets/stickers_v2/heart_nested.png';
+import flowerCosmosImg from '../assets/stickers_v2/flower_cosmos.png';
+import starPuffyPinkImg from '../assets/stickers_v2/star_puffy_pink.png';
 
 interface AboutSectionProps {
   aboutPhoto: string;
@@ -24,7 +27,7 @@ export function AboutSection({ aboutPhoto, communityNote }: AboutSectionProps) {
             <div className="relative rounded-3xl border-[1.5px] border-[#2b161b] bg-[#fffdf8]/95 p-7 text-[#2b161b] shadow-[6px_8px_0_#2b161b] sm:p-9">
               {/* Extracted Pink Layered Heart Accent */}
               <img
-                src="/src/assets/stickers_v2/heart_nested.png"
+                src={heartNestedImg}
                 alt=""
                 aria-hidden="true"
                 className="animate-sticker-a sticker-shadow pointer-events-none absolute -right-3 -top-8 h-22 w-22 object-contain sm:-right-10 sm:-top-10 sm:h-32 sm:w-32"
@@ -91,13 +94,13 @@ export function AboutSection({ aboutPhoto, communityNote }: AboutSectionProps) {
               className="group relative w-full max-w-[360px] -rotate-2 rounded-3xl border-2 border-[#2b161b] bg-[#fffdfe] p-3 shadow-[7px_9px_0_#2b161b] transition-transform duration-300 hover:rotate-0 hover:scale-[1.02]"
             >
               <img
-                src="/src/assets/stickers_v2/flower_cosmos.png"
+                src={flowerCosmosImg}
                 alt=""
                 aria-hidden="true"
                 className="animate-sticker-b sticker-shadow pointer-events-none absolute -bottom-8 -left-3 z-20 h-24 w-24 object-contain sm:-bottom-12 sm:-left-12 sm:h-36 sm:w-36"
               />
               <img
-                src="/src/assets/stickers_v2/star_puffy_pink.png"
+                src={starPuffyPinkImg}
                 alt=""
                 aria-hidden="true"
                 className="animate-sticker-c sticker-shadow pointer-events-none absolute -right-3 -top-8 z-20 h-22 w-22 object-contain sm:-right-10 sm:-top-10 sm:h-32 sm:w-32"

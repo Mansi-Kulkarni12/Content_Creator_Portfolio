@@ -2,6 +2,10 @@ import { ArrowUpRight, Flame, Play } from 'lucide-react';
 import { ReelItem } from '../data/portfolioData';
 import { BrandLogo } from './BrandLogos';
 import { soundFx } from '../utils/soundFx';
+import heartChromePinkImg from '../assets/stickers_v2/heart_chrome_pink.png';
+import chromeStarImg from '../assets/stickers_v2/sheet_4.png';
+import gamingControllerImg from '../assets/stickers_v2/gaming_controller.png';
+import gamingHeadphonesImg from '../assets/stickers_v2/gaming_headphones.png';
 
 interface BrandsAndReelsSectionProps {
   reels: ReelItem[];
@@ -23,8 +27,8 @@ function ReelColumnCard({
     <div className="mx-auto flex w-full max-w-[300px] flex-col items-center transition-transform duration-200 ease-out hover:-translate-y-1 sm:max-w-none">
       {/* Verified Official Brand Logo Capsule ABOVE the Reel */}
       {showBrandCapsule ? (
-        <div className="brand-logo-capsule mb-3 flex h-11 w-full max-w-[215px] items-center justify-center px-4 py-1.5">
-          <BrandLogo brandId={reel.brandId} className="h-6 max-w-[155px]" />
+        <div className="brand-logo-capsule mb-3 flex h-12 w-full max-w-[215px] items-center justify-center px-4 py-1.5">
+          <BrandLogo brandId={reel.brandId} className="h-7 max-w-[160px]" />
         </div>
       ) : (
         <div className="mb-3 flex h-9 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#2b161b] bg-[#fffdfe] px-4 font-display text-xs font-bold text-[#2b161b] shadow-[2px_3px_0_#2b161b]">
@@ -95,7 +99,7 @@ export function BrandsAndReelsSection({ reels, onOpenReel }: BrandsAndReelsSecti
           {/* Header Banner Box */}
           <div className="relative mb-12 flex justify-center">
             <img
-              src="/src/assets/stickers_v2/heart_chrome_pink.png"
+              src={heartChromePinkImg}
               alt=""
               aria-hidden="true"
               className="animate-sticker-a sticker-shadow pointer-events-none absolute -top-10 left-[4%] hidden h-26 w-26 object-contain md:block lg:left-[8%] lg:h-32 lg:w-32"
@@ -109,7 +113,7 @@ export function BrandsAndReelsSection({ reels, onOpenReel }: BrandsAndReelsSecti
               </h2>
             </div>
             <img
-              src="/src/assets/stickers_v2/sheet_4.png"
+              src={chromeStarImg}
               alt=""
               aria-hidden="true"
               className="animate-sticker-b sticker-shadow pointer-events-none absolute -top-10 right-[4%] hidden h-26 w-26 object-contain md:block lg:right-[8%] lg:h-32 lg:w-32"
@@ -131,7 +135,7 @@ export function BrandsAndReelsSection({ reels, onOpenReel }: BrandsAndReelsSecti
           {/* Symmetrically Aligned Gaming Stickers (Controller Left + Headphones Right) */}
           <div className="mb-10 flex items-center justify-center gap-4 sm:gap-8 lg:gap-12">
             <img
-              src="/src/assets/stickers_v2/gaming_controller.png"
+              src={gamingControllerImg}
               alt="Pink gaming controller sticker"
               className="animate-sticker-a sticker-shadow pointer-events-none hidden h-28 w-38 shrink-0 -rotate-12 object-contain sm:block lg:h-36 lg:w-48"
             />
@@ -154,12 +158,12 @@ export function BrandsAndReelsSection({ reels, onOpenReel }: BrandsAndReelsSecti
               {/* Mobile balanced sticker strip */}
               <div className="mt-4 flex items-center justify-center gap-6 sm:hidden">
                 <img
-                  src="/src/assets/stickers_v2/gaming_controller.png"
+                  src={gamingControllerImg}
                   alt="Pink gaming controller sticker"
                   className="animate-sticker-a sticker-shadow h-22 w-30 -rotate-12 object-contain"
                 />
                 <img
-                  src="/src/assets/stickers_v2/gaming_headphones.png"
+                  src={gamingHeadphonesImg}
                   alt="Pastel pink and lavender gaming headphones sticker"
                   className="animate-sticker-b sticker-shadow h-24 w-20 rotate-12 object-contain"
                 />
@@ -167,7 +171,7 @@ export function BrandsAndReelsSection({ reels, onOpenReel }: BrandsAndReelsSecti
             </div>
 
             <img
-              src="/src/assets/stickers_v2/gaming_headphones.png"
+              src={gamingHeadphonesImg}
               alt="Pastel pink and lavender gaming headphones sticker"
               className="animate-sticker-b sticker-shadow pointer-events-none hidden h-30 w-24 shrink-0 rotate-12 object-contain sm:block lg:h-40 lg:w-32"
             />
