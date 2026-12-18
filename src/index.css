@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas: #fcf7fa;
+    --surface: #fffdfe;
+    --ink: #2b161b;
+    --ink-muted: #5e3b43;
+    --accent-pink: #ff3e8a;
+    --accent-purple: #8b5cf6;
+    --accent-blue: #4b83e8;
+    --accent-brown: #6e473b;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-serif-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature reference oval pink pill button */
+.retro-pill-btn {
+  border-radius: 9999px;
+  border: 1.5px solid #2b161b;
+  background: linear-gradient(180deg, #ffd1e6 0%, #fcb6d7 100%);
+  color: #2b161b;
+  box-shadow: 0 3px 0 #2b161b;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.retro-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #2b161b;
+}
+
+.retro-pill-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #2b161b;
+}
+
+/* Verified Brand Logo white pill above each reel */
+.brand-logo-capsule {
+  border-radius: 9999px;
+  border: 1.5px solid #2b161b;
+  background: #ffffff;
+  box-shadow: 2px 3px 0 #2b161b;
+}
+
+@keyframes sticker-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1deg);
+  }
+}
+
+@keyframes sticker-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(11deg);
+  }
+}
+
+@keyframes sticker-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(4px, -9px, 0) rotate(3deg);
+  }
+}
+
+.animate-sticker-a {
+  will-change: transform;
+  animation: sticker-float-a 5.4s ease-in-out infinite;
+}
+
+.animate-sticker-b {
+  will-change: transform;
+  animation: sticker-float-b 6.2s ease-in-out infinite;
+}
+
+.animate-sticker-c {
+  will-change: transform;
+  animation: sticker-float-c 4.8s ease-in-out infinite;
+}
+
+.sticker-shadow {
+  filter: drop-shadow(0 8px 14px rgba(43, 22, 27, 0.2));
+}
+
+.cutout-shadow {
+  filter: drop-shadow(0 12px 22px rgba(43, 22, 27, 0.24));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sticker-a,
+  .animate-sticker-b,
+  .animate-sticker-c {
+    animation: none !important;
+  }
+}
