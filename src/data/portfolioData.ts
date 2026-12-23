@@ -13,6 +13,8 @@ import brand5Thumb from '../assets/reels/brand-5.jpg';
 import brand6Thumb from '../assets/reels/brand-6.jpg';
 import brand7Thumb from '../assets/reels/brand-7.jpg';
 import brand8Thumb from '../assets/reels/brand-8.jpg';
+import brand9Thumb from '../assets/reels/brand-9.jpg';
+import brand10Thumb from '../assets/reels/brand-10.jpg';
 
 export type BrandId =
   | 'aqualogica'
@@ -22,6 +24,8 @@ export type BrandId =
   | 'quench-botanics'
   | 'sugar-cosmetics'
   | 'first-club'
+  | 'bioderma'
+  | 'lorealistar'
   | 'missdrama';
 
 export type ReelCategory = 'brand' | 'gaming-fun';
@@ -79,6 +83,8 @@ export const BRAND_PARTNERS: BrandPartner[] = [
   { id: 'quench-botanics', name: 'Quench Botanics', niche: 'K-Beauty Skincare', reelCount: 1 },
   { id: 'sugar-cosmetics', name: 'SUGAR Cosmetics', niche: 'Bold Lip & Glam', reelCount: 1 },
   { id: 'first-club', name: 'First Club', niche: 'Curated Food App', reelCount: 1 },
+  { id: 'bioderma', name: 'Bioderma', niche: 'Dermatological Skincare', reelCount: 1 },
+  { id: 'lorealistar', name: "L'Oréalistar", niche: 'Official Creator Community', reelCount: 1 },
 ];
 
 export const INITIAL_REELS: ReelItem[] = [
@@ -109,7 +115,27 @@ export const INITIAL_REELS: ReelItem[] = [
     spotlightBadge: 'Most Viewed Spotlight',
     reachLabel: '2,456 likes · 164 comments',
   },
-  // 8 Brand Collaboration Reels with REAL Instagram Thumbnails & Official Brand Logos
+  // 10 Brand Collaboration Reels with REAL Instagram Thumbnails & Official Brand Logos
+  {
+    id: 'brand-9',
+    title: 'Bioderma Winter Skincare',
+    brandId: 'bioderma',
+    brandLabel: 'Bioderma',
+    category: 'brand',
+    roleLabel: 'Skincare review + filming & editing',
+    instagramUrl: 'https://www.instagram.com/share/GtQtdWm39',
+    thumbnail: brand9Thumb,
+  },
+  {
+    id: 'brand-10',
+    title: "Official L'Oréalistar Creator",
+    brandId: 'lorealistar',
+    brandLabel: "L'Oréalistar",
+    category: 'brand',
+    roleLabel: "Official L'Oréalistar creator announcement",
+    instagramUrl: 'https://www.instagram.com/share/KeVuO0jGQ',
+    thumbnail: brand10Thumb,
+  },
   {
     id: 'brand-1',
     title: 'Aqualogica Glow+ Sunscreen',
