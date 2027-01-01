@@ -11,18 +11,18 @@ import brand3Thumb from '../assets/reels/brand-3.jpg';
 import brand4Thumb from '../assets/reels/brand-4.jpg';
 import brand5Thumb from '../assets/reels/brand-5.jpg';
 import brand6Thumb from '../assets/reels/brand-6.jpg';
-import brand7Thumb from '../assets/reels/brand-7.jpg';
 import brand8Thumb from '../assets/reels/brand-8.jpg';
 import brand9Thumb from '../assets/reels/brand-9.jpg';
 import brand10Thumb from '../assets/reels/brand-10.jpg';
+import brandDermacyThumb from '../assets/reels/brand-dermacy.jpg';
 
 export type BrandId =
+  | 'dermacy'
   | 'aqualogica'
   | 'plum'
   | 'lotus-herbals'
   | 'soulflower'
   | 'quench-botanics'
-  | 'sugar-cosmetics'
   | 'first-club'
   | 'bioderma'
   | 'lorealistar'
@@ -76,12 +76,12 @@ export const CREATOR_PROFILE = {
 };
 
 export const BRAND_PARTNERS: BrandPartner[] = [
+  { id: 'dermacy', name: 'Dermacy', niche: 'Barrier & Hydration Skincare', reelCount: 1 },
   { id: 'aqualogica', name: 'Aqualogica', niche: 'Hydrating Skincare', reelCount: 1 },
   { id: 'plum', name: 'Plum', niche: 'Clean Beauty & Serums', reelCount: 1 },
   { id: 'lotus-herbals', name: 'Lotus Herbals', niche: 'Herbal Glow Care', reelCount: 2 },
   { id: 'soulflower', name: 'Soulflower', niche: 'Botanical Oils', reelCount: 1 },
   { id: 'quench-botanics', name: 'Quench Botanics', niche: 'K-Beauty Skincare', reelCount: 1 },
-  { id: 'sugar-cosmetics', name: 'SUGAR Cosmetics', niche: 'Bold Lip & Glam', reelCount: 1 },
   { id: 'first-club', name: 'First Club', niche: 'Curated Food App', reelCount: 1 },
   { id: 'bioderma', name: 'Bioderma', niche: 'Dermatological Skincare', reelCount: 1 },
   { id: 'lorealistar', name: "L'Oréalistar", niche: 'Official Creator Community', reelCount: 1 },
@@ -116,6 +116,16 @@ export const INITIAL_REELS: ReelItem[] = [
     reachLabel: '2,456 likes · 164 comments',
   },
   // 10 Brand Collaboration Reels with REAL Instagram Thumbnails & Official Brand Logos
+  {
+    id: 'brand-dermacy',
+    title: 'Dermacy Hydration Essentials',
+    brandId: 'dermacy',
+    brandLabel: 'Dermacy',
+    category: 'brand',
+    roleLabel: 'Skincare review + filming & editing',
+    instagramUrl: 'https://www.instagram.com/share/F4St2kMFy',
+    thumbnail: brandDermacyThumb,
+  },
   {
     id: 'brand-9',
     title: 'Bioderma Winter Skincare',
@@ -195,16 +205,6 @@ export const INITIAL_REELS: ReelItem[] = [
     roleLabel: 'Texture demo + filming & editing',
     instagramUrl: 'https://www.instagram.com/share/Fj6mTRl3D',
     thumbnail: brand6Thumb,
-  },
-  {
-    id: 'brand-7',
-    title: 'SUGAR Cosmetics Lip Glam',
-    brandId: 'sugar-cosmetics',
-    brandLabel: 'SUGAR Cosmetics',
-    category: 'brand',
-    roleLabel: 'On-screen glam + filming & editing',
-    instagramUrl: 'https://www.instagram.com/share/E8DV28zGH',
-    thumbnail: brand7Thumb,
   },
   {
     id: 'brand-8',

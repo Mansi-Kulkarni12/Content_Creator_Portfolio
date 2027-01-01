@@ -4,10 +4,10 @@ import plumLogo from '../assets/brands/plum.svg';
 import lotusLogo from '../assets/brands/lotus-herbals.png';
 import soulflowerLogo from '../assets/brands/soulflower.png';
 import quenchLogo from '../assets/brands/quench-botanics.gif';
-import sugarLogo from '../assets/brands/sugar-cosmetics.png';
 import firstClubLogo from '../assets/brands/first-club.png';
 import biodermaLogo from '../assets/brands/bioderma.svg';
 import lorealLogo from '../assets/brands/loreal.svg';
+import dermacyLogo from '../assets/brands/dermacy.png';
 
 interface BrandLogoProps {
   brandId: BrandId;
@@ -66,11 +66,11 @@ export function BrandLogo({ brandId, className = 'h-7 w-auto' }: BrandLogoProps)
         />
       );
 
-    case 'sugar-cosmetics':
+    case 'dermacy':
       return (
         <img
-          src={sugarLogo}
-          alt="SUGAR Cosmetics verified brand logo"
+          src={dermacyLogo}
+          alt="Dermacy verified brand logo"
           className={`${className} object-contain`}
         />
       );
