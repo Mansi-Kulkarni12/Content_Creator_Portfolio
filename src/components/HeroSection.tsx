@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Stickers3D } from './Stickers3D';
 import { soundFx } from '../utils/soundFx';
 
@@ -14,83 +14,106 @@ const SPEECH_LINES = [
 
 export function HeroSection({ heroCutout }: HeroSectionProps) {
   const [lineIdx, setLineIdx] = useState(0);
+  const [mobileLayout, setMobileLayout] = useState<{ navTop: number; sectionHeight: number } | null>(
+    null,
+  );
+  const heroRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  // Mobile-only: snap nav buttons directly beneath portrait bottom & trim empty bottom space
+  // without changing heroRef's 100dvh coordinate canvas (so every saved item stays pixel-identical!)
+  const measureMobileNav = useCallback(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 640) {
+      setMobileLayout(null);
+      return;
+    }
+    const canvas = heroRef.current;
+    const nav = navRef.current;
+    if (!canvas || !nav) return;
+    const portrait = canvas.querySelector<HTMLImageElement>('img[data-hero-portrait="true"]');
+    if (!portrait) return;
+
+    const canvasRect = canvas.getBoundingClientRect();
+    const portraitRect = portrait.getBoundingClientRect();
+    if (portraitRect.height === 0 || canvasRect.height === 0) return;
+
+    const navTop = Math.round(portraitRect.bottom - canvasRect.top - 6);
+    const navHeight = Math.round(nav.getBoundingClientRect().height) || 88;
+    const sectionHeight = Math.max(navTop + navHeight + 8, 360);
+    setMobileLayout((prev) =>
+      prev && prev.navTop === navTop && prev.sectionHeight === sectionHeight
+        ? prev
+        : { navTop, sectionHeight },
+    );
+  }, []);
+
+  useEffect(() => {
+    const schedule = () => {
+      window.requestAnimationFrame(measureMobileNav);
+    };
+    schedule();
+    const t1 = window.setTimeout(schedule, 120);
+    const t2 = window.setTimeout(schedule, 450);
+
+    const canvas = heroRef.current;
+    const nav = navRef.current;
+    const portrait = canvas?.querySelector<HTMLImageElement>('img[data-hero-portrait="true"]');
+    portrait?.addEventListener('load', schedule);
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(schedule);
+      if (canvas) observer.observe(canvas);
+      if (nav) observer.observe(nav);
+      if (portrait) observer.observe(portrait);
+    }
+
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      portrait?.removeEventListener('load', schedule);
+      observer?.disconnect();
+      window.removeEventListener('resize', schedule);
+    };
+  }, [measureMobileNav]);
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[96dvh] flex-col items-center justify-between overflow-hidden pt-12 sm:pt-10"
+      style={mobileLayout ? { height: `${mobileLayout.sectionHeight}px` } : undefined}
+      className="relative overflow-hidden sm:h-[100dvh] sm:min-h-[580px]"
     >
-      {/* Top Arched Typography Header — Unified Display Font + Bigger Mansi Kulkarni */}
-      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-5xl flex-col items-center px-4 text-center">
-        <p className="font-display text-sm font-extrabold tracking-tight text-[#2b161b] drop-shadow-[0_2px_0_rgba(255,255,255,0.65)] sm:text-2xl">
-          Skincare, Glow &amp; Pure Drama by
-        </p>
+      {/* Keep coordinate canvas at full 100dvh so saved desktop & mobile positions never shift */}
+      <div
+        ref={heroRef}
+        className="relative flex h-[100dvh] min-h-[580px] w-full flex-col items-center justify-end"
+      >
+        {/* Full editable Hero canvas (all saved positions untouched) */}
+        <Stickers3D
+          heroRef={heroRef}
+          heroCutout={heroCutout}
+          speechText={SPEECH_LINES[lineIdx]}
+          onCycleSpeech={() => setLineIdx((prev) => (prev + 1) % SPEECH_LINES.length)}
+          onLayoutChange={measureMobileNav}
+        />
 
-        {/* Larger Arched Curved SVG Display Headline */}
-        <div className="-mt-2 w-full max-w-[980px]">
-          <svg viewBox="0 0 980 245" className="w-full overflow-visible" role="heading" aria-level={1}>
-            <defs>
-              <path id="heroArch" d="M 20,218 Q 490,34 960,218" />
-            </defs>
-            <text
-              dx="6"
-              dy="9"
-              textAnchor="middle"
-              className="font-display fill-[#fde047] text-[104px] font-extrabold sm:text-[124px]"
-              style={{ letterSpacing: '-0.025em', fontFamily: "'Bricolage Grotesque', sans-serif" }}
-            >
-              <textPath href="#heroArch" startOffset="50%">
-                Mansi Kulkarni
-              </textPath>
-            </text>
-            <text
-              textAnchor="middle"
-              className="font-display fill-[#ff2e7e] text-[104px] font-extrabold sm:text-[124px]"
-              style={{ letterSpacing: '-0.025em', fontFamily: "'Bricolage Grotesque', sans-serif" }}
-            >
-              <textPath href="#heroArch" startOffset="50%">
-                Mansi Kulkarni
-              </textPath>
-            </text>
-          </svg>
-        </div>
-      </div>
-
-      {/* Surrounding Smooth 3D Moving Pinterest Cutouts */}
-      <Stickers3D />
-
-      {/* Center Cutout of Mansi (Sharpened Image 2) + Speech Bubble + Bottom Pill Dock */}
-      <div className="relative z-20 mt-auto flex w-full max-w-5xl flex-col items-center px-4">
-        <div className="relative flex justify-center">
-          {/* Interactive Speech Bubble beside Mansi */}
-          <button
-            type="button"
-            onClick={() => {
-              soundFx.playBoop();
-              setLineIdx((prev) => (prev + 1) % SPEECH_LINES.length);
-            }}
-            className="font-display absolute right-1 -top-5 z-30 cursor-pointer rounded-2xl border-[1.5px] border-[#b45309] bg-gradient-to-b from-[#fef08a] to-[#fde047] px-3.5 py-1.5 text-xs font-bold text-[#2b161b] shadow-md transition-transform hover:scale-105 sm:-right-20 sm:top-6 sm:px-4 sm:py-2 sm:text-sm"
-          >
-            {SPEECH_LINES[lineIdx]}
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-1.5 left-4 h-3 w-3 rotate-45 border-b-[1.5px] border-r-[1.5px] border-[#b45309] bg-[#fde047]"
-            />
-          </button>
-
-          {/* Crisp Sharpened Cutout Portrait */}
-          <img
-            src={heroCutout}
-            alt="Mansi Kulkarni, @_.missdrama UGC creator portrait cutout"
-            referrerPolicy="no-referrer"
-            className="cutout-shadow relative z-10 h-auto w-[min(74vw,300px)] object-contain object-bottom sm:w-[490px] md:w-[560px]"
-          />
-        </div>
-
-        {/* Bottom Center Pink Pill Nav Dock — Unified font-display typography */}
+        {/* Bottom Center Pink Pill Nav Dock — hugs directly below portrait on mobile */}
         <nav
+          ref={navRef}
           aria-label="Hero quick navigation"
-          className="relative z-30 -mt-5 mb-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+          style={
+            mobileLayout
+              ? {
+                  position: 'absolute',
+                  top: `${mobileLayout.navTop}px`,
+                  bottom: 'auto',
+                  left: 0,
+                  right: 0,
+                }
+              : undefined
+          }
+          className="pointer-events-auto relative z-30 mb-3 flex shrink-0 flex-wrap items-center justify-center gap-2 px-4 sm:mb-4 sm:gap-3"
         >
           <a
             href="#about"

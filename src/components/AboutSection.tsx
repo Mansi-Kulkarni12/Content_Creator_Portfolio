@@ -11,7 +11,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ aboutPhoto, communityNote }: AboutSectionProps) {
   return (
-    <section id="about" className="relative overflow-hidden border-t border-[#2b161b]/10 py-18 lg:py-24">
+    <section id="about" className="relative overflow-hidden border-t border-[#2b161b]/10 pt-10 pb-18 sm:py-18 lg:py-24">
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Heading matching Hero & Brands font system */}
         <h2 className="font-display mb-8 text-4xl font-extrabold tracking-tight text-[#2b161b] sm:text-5xl">
